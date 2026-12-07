@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developers | Kovra</title>
+<meta name="description" content="Tools, SDKs, RPC endpoints and guides for building on Kovra. Solana programs deploy unchanged.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://kovra.vercel.app/developers/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kovra">
+<meta property="og:title" content="Developers | Kovra">
+<meta property="og:description" content="Tools, SDKs, RPC endpoints and guides for building on Kovra. Solana programs deploy unchanged.">
+<meta property="og:url" content="https://kovra.vercel.app/developers/">
+<meta property="og:image" content="https://kovra.vercel.app/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Developers | Kovra">
+<meta name="twitter:description" content="Tools, SDKs, RPC endpoints and guides for building on Kovra. Solana programs deploy unchanged.">
+<meta name="twitter:image" content="https://kovra.vercel.app/assets/img/og.png">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/kovra.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="nav-logo" href="/" aria-label="Kovra home"><svg viewBox="0 0 158 32" role="img" aria-label="Kovra"><rect x="4" y="3" width="6" height="26" fill="#fff"/><polygon points="12,16 21,3 28.5,3 19.5,16" fill="#FF2E4C"/><polygon points="12,16 19.5,16 28.5,29 21,29" fill="#2B6BFF"/><g fill="#fff" transform="translate(38 0)"><rect x="0" y="5" width="4.6" height="22"/><polygon points="6,16 13.6,5 19.6,5 12,16"/><polygon points="6,16 12,16 19.6,27 13.6,27"/><path fill-rule="evenodd" d="M31.5 5h8a8 8 0 0 1 8 8v6a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8v-6a8 8 0 0 1 8-8Zm.4 4.6a3.8 3.8 0 0 0-3.8 3.8v5.2a3.8 3.8 0 0 0 3.8 3.8h7.2a3.8 3.8 0 0 0 3.8-3.8v-5.2a3.8 3.8 0 0 0-3.8-3.8Z"/><polygon points="51,5 56,5 61.5,21.2 67,5 72,5 64,27 59,27"/><path fill-rule="evenodd" d="M76 5h11.5a6.6 6.6 0 0 1 2.2 12.8L94.6 27h-5.2l-4.4-8.8h-4.4V27H76Zm4.6 4.4v4.6h6.6a2.3 2.3 0 0 0 0-4.6Z"/><path fill-rule="evenodd" d="M104.6 5h5.4l8.4 22h-5l-1.7-4.6h-9l-1.7 4.6h-5Zm2.7 6.4-3 7.2h6Z"/></g></svg></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/">Network</a></li>
+        <li><a href="/payments/">Payments</a></li>
+        <li><a href="/developers/" aria-current="page">Developers</a></li>
+        <li><a href="/ecosystem/">Ecosystem</a></li>
+        <li><a href="/docs/">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-icon" href="https://github.com/Khushalseth / kovra_labs" aria-label="Kovra on GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="/docs/getting-started/quickstart">Start building</a>
+    </div>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-panel">
+    <a class="m-link" href="/">Network</a>
+    <a class="m-link" href="/payments/">Payments</a>
+    <a class="m-link" href="/developers/">Developers</a>
+    <a class="m-link" href="/ecosystem/">Ecosystem</a>
+    <a class="m-link" href="/docs/">Docs</a>
+    <a class="m-link" href="https://github.com/Khushalseth / kovra_labs">GitHub</a>
+    <a class="btn btn-primary" href="/docs/getting-started/quickstart">Start building</a>
+</div>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap split">
+    <div class="col-text">
+      <div class="crumb"><a href="/">Kovra</a><span aria-hidden="true">/</span><span>Developers</span></div>
+      <h1 class="h-xl reveal-load">Build on Kovra with the tools you already know.</h1>
+      <p class="lede reveal-load d1">If you've written a Solana program, you've written a Kovra program. Same languages, same CLI, same libraries, with payment features built into the chain.</p>
+      <div class="hero-actions reveal-load d2">
+        <a class="btn btn-primary" href="/docs/getting-started/quickstart">Quickstart</a>
+        <a class="btn btn-ghost" href="https://github.com/Khushalseth / kovra_labs" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="col-media reveal-load d3">
+      <div class="terminal">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>Install the CLI</span></div>
+<pre><span class="t-prompt">$ </span>curl -sSfL https://release.kovra.network/install | sh
+<span class="t-ok">✔</span> kovra-cli 1.4.2 installed to ~/.kovra/bin
+<span class="t-prompt">$ </span>kovra config set --url devnet
+  RPC URL: https://rpc.devnet.kovra.network
+<span class="t-prompt">$ </span>kovra airdrop 5
+  Requesting airdrop of <span class="t-money">5 KOV</span>
+<span class="t-ok">✔</span> Final in 0.79s. Balance: 5 KOV
+<span class="t-prompt">$ </span>anchor deploy --provider.cluster devnet
+<span class="t-ok">✔</span> Program Id: Kv9n3XpR4tQe8wYbV2sLmF6aJcHd7uN1kZoP5gTrE2B</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="paths-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="h-xl" id="paths-title">Where do you want to start?</h2>
+      <p class="lede">Each path takes you from nothing to something running on devnet, with working code you can keep.</p>
+    </div>
+    <div class="paths">
+      <a class="path" href="/docs/payments/checkout">
+        <div class="path-head"><h3 class="h-md path-title">Accept payments in your app</h3><span class="path-arrow" aria-hidden="true">&rarr;</span></div>
+        <p>Add hosted checkout to a web or mobile app and handle the webhook.</p>
+        <div class="path-meta">About 15 minutes. TypeScript or Python.</div>
+      </a>
+      <a class="path" href="/docs/solana/migrating-programs">
+        <div class="path-head"><h3 class="h-md path-title">Bring a Solana program over</h3><span class="path-arrow" aria-hidden="true">&rarr;</span></div>
+        <p>Deploy an existing Anchor program to Kovra and point your frontend at it.</p>
+        <div class="path-meta">About 10 minutes. Rust and Anchor.</div>
+      </a>
+      <a class="path" href="/docs/agents/agent-wallets">
+        <div class="path-head"><h3 class="h-md path-title">Give an AI agent a wallet</h3><span class="path-arrow" aria-hidden="true">&rarr;</span></div>
+        <p>Create an agent wallet with spending limits and pay for an API over HTTP 402.</p>
+        <div class="path-meta">About 20 minutes. TypeScript.</div>
+      </a>
+      <a class="path" href="/docs/validators/run-a-validator">
+        <div class="path-head"><h3 class="h-md path-title">Run a validator</h3><span class="path-arrow" aria-hidden="true">&rarr;</span></div>
+        <p>Set up a testnet validator, join the gossip network and start voting.</p>
+        <div class="path-meta">About an hour. Linux server required.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="tools-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="h-xl" id="tools-title">Tools and SDKs.</h2>
+      <p class="lede">Everything here is open source under MIT. Issues and pull requests are welcome.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Tool</th><th>What it's for</th><th>Install</th></tr></thead>
+        <tbody>
+          <tr><td>Kovra CLI</td><td>Keys, airdrops, deploys, stake, validator ops</td><td><code>curl -sSfL https://release.kovra.network/install | sh</code></td></tr>
+          <tr><td>TypeScript SDK</td><td>Chain access plus payments and agent helpers</td><td><code>npm i @kovra/sdk</code></td></tr>
+          <tr><td>Kovra Pay SDK</td><td>Server-side payments, refunds, payouts, webhooks</td><td><code>npm i @kovra/pay</code></td></tr>
+          <tr><td>Rust crate</td><td>Program helpers and an async RPC client</td><td><code>cargo add kovra-sdk</code></td></tr>
+          <tr><td>Python SDK</td><td>Kovra Pay and RPC for backends and notebooks</td><td><code>pip install kovra-pay</code></td></tr>
+          <tr><td>MCP server</td><td>Lets MCP-compatible AI agents read the chain and pay</td><td><code>npx @kovra/mcp</code></td></tr>
+          <tr><td>Explorer</td><td>Look up transactions, accounts, programs and validators</td><td><code>explorer.kovra.network</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="net-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="h-lg" id="net-title">Network endpoints.</h2>
+      <p class="lede">Public endpoints are rate-limited to 100 requests per 10 seconds per IP. For production traffic, use a dedicated RPC provider or run your own node.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>Cluster</th><th>RPC</th><th>WebSocket</th><th>Genesis hash</th></tr></thead>
+        <tbody>
+          <tr><td>Mainnet</td><td><code>https://rpc.kovra.network</code></td><td><code>wss://rpc.kovra.network</code></td><td><code>KvMa1n…7tQe</code></td></tr>
+          <tr><td>Testnet</td><td><code>https://rpc.testnet.kovra.network</code></td><td><code>wss://rpc.testnet.kovra.network</code></td><td><code>KvTe5t…2rLm</code></td></tr>
+          <tr><td>Devnet</td><td><code>https://rpc.devnet.kovra.network</code></td><td><code>wss://rpc.devnet.kovra.network</code></td><td><code>KvDev9…xY4p</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-2 small dim">Full chain parameters live in <a class="link" href="https://github.com/Khushalseth / kovra_labs/tree/main/network" target="_blank" rel="noopener">/network on GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="repo-title">
+  <div class="wrap split">
+    <div class="col-text">
+      <h2 class="h-lg" id="repo-title">Read the code. All of it.</h2>
+      <p class="mt-2">The website, the docs, the SDK source, the OpenAPI spec for Kovra Pay and the network parameters all live in one public repository. If something in the docs is wrong, you can fix it in a pull request.</p>
+      <div class="flex-actions mt-3">
+        <a class="btn btn-primary" href="https://github.com/Khushalseth / kovra_labs" target="_blank" rel="noopener">Open on GitHub</a>
+        <a class="btn btn-ghost" href="https://github.com/Khushalseth / kovra_labs/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">How to contribute</a>
+      </div>
+    </div>
+    <div class="col-media">
+      <div class="repo">
+        <div class="repo-head"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>Khushalseth / kovra_labs</div>
+        <p class="small mt-1">Kovra network: docs, SDKs, Kovra Pay API spec and network parameters.</p>
+        <div class="repo-meta">
+          <span><i class="repo-lang" style="background:#3178c6"></i>TypeScript</span>
+          <span><i class="repo-lang" style="background:#dea584"></i>Rust</span>
+          <span>MIT</span>
+        </div>
+        <div class="repo-files">
+          <div><span>docs/</span><span>39 guides and references</span></div>
+          <div><span>sdk/typescript/</span><span>@kovra/sdk source</span></div>
+          <div><span>api/openapi.yaml</span><span>Kovra Pay REST API</span></div>
+          <div><span>examples/</span><span>Checkout, agents, Anchor</span></div>
+          <div><span>network/</span><span>Cluster parameters</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="grants" aria-labelledby="grants-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="h-xl" id="grants-title">Builder grants up to $150,000.</h2>
+      <p class="lede">We fund open-source tools, payment integrations and research that make Kovra more useful for everyone. Most decisions take under three weeks.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="fact-value num">$6.2M</div><div class="fact-label">awarded to 214 teams since mainnet launched.</div></div>
+      <div class="fact"><div class="fact-value num">18 days</div><div class="fact-label">median time from application to decision.</div></div>
+      <div class="fact"><div class="fact-value num">3</div><div class="fact-label">tracks: payments, developer tooling, and agents.</div></div>
+      <div class="fact"><div class="fact-value num">0%</div><div class="fact-label">equity taken. Grants come with milestones, not strings.</div></div>
+    </div>
+    <p class="mt-3"><a class="link" href="https://github.com/Khushalseth / kovra_labs/blob/main/GRANTS.md" target="_blank" rel="noopener">Read the grant guidelines</a></p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="Kovra home"><svg viewBox="0 0 158 32" role="img" aria-label="Kovra"><rect x="4" y="3" width="6" height="26" fill="#fff"/><polygon points="12,16 21,3 28.5,3 19.5,16" fill="#FF2E4C"/><polygon points="12,16 19.5,16 28.5,29 21,29" fill="#2B6BFF"/><g fill="#fff" transform="translate(38 0)"><rect x="0" y="5" width="4.6" height="22"/><polygon points="6,16 13.6,5 19.6,5 12,16"/><polygon points="6,16 12,16 19.6,27 13.6,27"/><path fill-rule="evenodd" d="M31.5 5h8a8 8 0 0 1 8 8v6a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8v-6a8 8 0 0 1 8-8Zm.4 4.6a3.8 3.8 0 0 0-3.8 3.8v5.2a3.8 3.8 0 0 0 3.8 3.8h7.2a3.8 3.8 0 0 0 3.8-3.8v-5.2a3.8 3.8 0 0 0-3.8-3.8Z"/><polygon points="51,5 56,5 61.5,21.2 67,5 72,5 64,27 59,27"/><path fill-rule="evenodd" d="M76 5h11.5a6.6 6.6 0 0 1 2.2 12.8L94.6 27h-5.2l-4.4-8.8h-4.4V27H76Zm4.6 4.4v4.6h6.6a2.3 2.3 0 0 0 0-4.6Z"/><path fill-rule="evenodd" d="M104.6 5h5.4l8.4 22h-5l-1.7-4.6h-9l-1.7 4.6h-5Zm2.7 6.4-3 7.2h6Z"/></g></svg></a>
+        <p>A layer 1 network for payments. Solana-compatible, open source, and final in under a second.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul>
+          <li><a href="/#architecture">Architecture</a></li>
+          <li><a href="/docs/security/security-model">Security</a></li>
+          <li><a href="/docs/validators/run-a-validator">Run a validator</a></li>
+          <li><a href="/docs/architecture/tokenomics">KOV token</a></li>
+          <li><a href="/brand/">Brand kit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Build</h4>
+        <ul>
+          <li><a href="/docs/">Documentation</a></li>
+          <li><a href="/docs/getting-started/quickstart">Quickstart</a></li>
+          <li><a href="/docs/getting-started/networks">RPC endpoints</a></li>
+          <li><a href="/docs/sdks/typescript">SDKs</a></li>
+          <li><a href="https://github.com/Khushalseth / kovra_labs">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Payments</h4>
+        <ul>
+          <li><a href="/payments/">Kovra Pay</a></li>
+          <li><a href="/payments/#pricing">Pricing</a></li>
+          <li><a href="/docs/payments/checkout">Checkout</a></li>
+          <li><a href="/docs/payments/webhooks">Webhooks</a></li>
+          <li><a href="/docs/agents/overview">Agent payments</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="/ecosystem/">Ecosystem</a></li>
+          <li><a href="/developers/#grants">Grants</a></li>
+          <li><a href="/docs/security/bug-bounty">Bug bounty</a></li>
+          <li><a href="/docs/resources/changelog">Changelog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> Kovra Labs. Kovra is a fictional network created for product demonstrations.</span>
+      <span><span class="status-dot"></span>All systems normal</span>
+      <div class="footer-social">
+        <a href="https://github.com/Khushalseth / kovra_labs" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

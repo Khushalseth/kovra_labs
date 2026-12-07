@@ -1,0 +1,21 @@
+[package]
+name = "tip_jar"
+version = "0.1.0"
+edition = "2021"
+description = "Accept USDC tips and record them as Kovra Pay receipts"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "tip_jar"
+
+[features]
+default = []
+no-entrypoint = []
+cpi = ["no-entrypoint"]
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"
+anchor-spl = "0.31.1"
+kovra-sdk = { version = "1.4", default-features = false, features = ["program"] }

@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Node
+node_modules/
+npm-debug.log*
+dist/
+
+# Rust
+target/
+
+# Env and keys — never commit these
+.env
+.env.*
+*.keypair.json
+id.json
+
+# Vercel
+.vercel

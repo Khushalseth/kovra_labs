@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kovra: the layer 1 for payments</title>
+<meta name="description" content="Kovra is a Solana-compatible layer 1 built for payments. Sub-second finality, fees around a hundredth of a cent, and a built-in payment gateway.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://kovra.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kovra">
+<meta property="og:title" content="Kovra: the layer 1 for payments">
+<meta property="og:description" content="Kovra is a Solana-compatible layer 1 built for payments. Sub-second finality, fees around a hundredth of a cent, and a built-in payment gateway.">
+<meta property="og:url" content="https://kovra.vercel.app/">
+<meta property="og:image" content="https://kovra.vercel.app/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kovra: the layer 1 for payments">
+<meta name="twitter:description" content="Kovra is a Solana-compatible layer 1 built for payments. Sub-second finality, fees around a hundredth of a cent, and a built-in payment gateway.">
+<meta name="twitter:image" content="https://kovra.vercel.app/assets/img/og.png">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/kovra.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="nav-logo" href="/" aria-label="Kovra home"><svg viewBox="0 0 158 32" role="img" aria-label="Kovra"><rect x="4" y="3" width="6" height="26" fill="#fff"/><polygon points="12,16 21,3 28.5,3 19.5,16" fill="#FF2E4C"/><polygon points="12,16 19.5,16 28.5,29 21,29" fill="#2B6BFF"/><g fill="#fff" transform="translate(38 0)"><rect x="0" y="5" width="4.6" height="22"/><polygon points="6,16 13.6,5 19.6,5 12,16"/><polygon points="6,16 12,16 19.6,27 13.6,27"/><path fill-rule="evenodd" d="M31.5 5h8a8 8 0 0 1 8 8v6a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8v-6a8 8 0 0 1 8-8Zm.4 4.6a3.8 3.8 0 0 0-3.8 3.8v5.2a3.8 3.8 0 0 0 3.8 3.8h7.2a3.8 3.8 0 0 0 3.8-3.8v-5.2a3.8 3.8 0 0 0-3.8-3.8Z"/><polygon points="51,5 56,5 61.5,21.2 67,5 72,5 64,27 59,27"/><path fill-rule="evenodd" d="M76 5h11.5a6.6 6.6 0 0 1 2.2 12.8L94.6 27h-5.2l-4.4-8.8h-4.4V27H76Zm4.6 4.4v4.6h6.6a2.3 2.3 0 0 0 0-4.6Z"/><path fill-rule="evenodd" d="M104.6 5h5.4l8.4 22h-5l-1.7-4.6h-9l-1.7 4.6h-5Zm2.7 6.4-3 7.2h6Z"/></g></svg></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/" aria-current="page">Network</a></li>
+        <li><a href="/payments/">Payments</a></li>
+        <li><a href="/developers/">Developers</a></li>
+        <li><a href="/ecosystem/">Ecosystem</a></li>
+        <li><a href="/docs/">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-icon" href="https://github.com/Khushalseth / kovra_labs" aria-label="Kovra on GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="/docs/getting-started/quickstart">Start building</a>
+    </div>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-panel">
+    <a class="m-link" href="/">Network</a>
+    <a class="m-link" href="/payments/">Payments</a>
+    <a class="m-link" href="/developers/">Developers</a>
+    <a class="m-link" href="/ecosystem/">Ecosystem</a>
+    <a class="m-link" href="/docs/">Docs</a>
+    <a class="m-link" href="https://github.com/Khushalseth / kovra_labs">GitHub</a>
+    <a class="btn btn-primary" href="/docs/getting-started/quickstart">Start building</a>
+</div>
+<main id="main">
+
+<section class="hero">
+  <div class="hero-canvas" data-globe title="Drag to spin"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <a class="hero-status reveal-load" href="/payments/"><span class="pulse" aria-hidden="true"></span><span>Kovra Pay is now available in <b>38 countries</b></span></a>
+      <h1 class="display reveal-load d1">Payments that settle before the receipt prints.</h1>
+      <p class="lede reveal-load d2">Kovra is a layer 1 network built for moving money. It runs Solana programs without changes, finalizes in under a second, and charges about a hundredth of a cent per transaction.</p>
+      <div class="hero-actions reveal-load d3">
+        <a class="btn btn-primary" href="/docs/getting-started/quickstart">Start building</a>
+        <a class="btn btn-ghost" href="/payments/">Accept payments</a>
+      </div>
+    </div>
+  </div>
+  <div class="netstrip reveal-load d4" aria-label="Live network status">
+    <div class="wrap netstrip-grid">
+      <div class="stat">
+        <div class="stat-label">Current slot</div>
+        <div class="stat-value" data-stat="slot">61,204,918</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Transactions per second</div>
+        <div class="stat-value" data-stat="tps">4,180</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Median network fee</div>
+        <div class="stat-value money" data-stat="fee">$0.00012</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Time to finality</div>
+        <div class="stat-value"><span data-stat="finality">0.81</span><span class="stat-unit">sec</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="fees-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="h-xl" id="fees-title">A $4 coffee shouldn't cost 42 cents to accept.</h2>
+      <p class="lede">Card rails charge a percentage plus a fixed fee, which hurts most on small payments. The fee on Kovra is fixed and tiny, so a coffee and a car cost the same to settle.</p>
+    </div>
+    <div class="fee-table" role="table" aria-label="Cost to accept a $4.00 payment">
+      <div class="fee-row" role="row" style="--w:100%">
+        <div class="fee-name" role="cell">Typical card processing<small>2.9% + $0.30 per payment</small></div>
+        <div class="fee-track" role="presentation"><div class="fee-bar"></div></div>
+        <div class="fee-amount" role="cell">$0.416</div>
+      </div>
+      <div class="fee-row is-kovra" role="row" style="--w:3.85%">
+        <div class="fee-name" role="cell">Kovra Pay, all in<small>0.4%, network fee included</small></div>
+        <div class="fee-track" role="presentation"><div class="fee-bar"></div></div>
+        <div class="fee-amount" role="cell">$0.016</div>
+      </div>
+      <div class="fee-row is-kovra" role="row" style="--w:0.03%">
+        <div class="fee-name" role="cell">Kovra network fee<small>Wallet-to-wallet transfer</small></div>
+        <div class="fee-track" role="presentation"><div class="fee-bar"></div></div>
+        <div class="fee-amount" role="cell">$0.0001</div>
+      </div>
+    </div>
+    <p class="fee-note">Card pricing shown is a common US online rate; yours may differ. The Kovra network fee is the 30-day median for a token transfer.</p>
+  </div>
+</section>
+
+<section class="band" id="architecture" aria-labelledby="arch-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="h-xl" id="arch-title">Five layers, one job: move money safely and fast.</h2>
+      <p class="lede">Every layer is open source, and anyone can read it, audit it, or run it. Pick a layer to see what it does.</p>
+    </div>
+    <div class="arch">
+      <div class="arch-scene" aria-hidden="true">
+        <div class="stack">
+          <div class="plate" data-layer="4" data-kind="machine" data-label="Spark networking" style="--i:0"><span class="chip" style="left:12%;top:14%"></span><span class="chip" style="left:62%;top:52%"></span></div>
+          <div class="plate" data-layer="3" data-kind="core" data-label="Kiln consensus" style="--i:1"><span class="chip" style="left:38%;top:30%"></span></div>
+          <div class="plate" data-layer="2" data-kind="machine" data-label="SVM runtime" style="--i:2"><span class="chip" style="left:14%;top:40%"></span><span class="chip" style="left:44%;top:12%"></span><span class="chip" style="left:66%;top:58%"></span></div>
+          <div class="plate" data-layer="1" data-kind="money" data-label="Payment programs" style="--i:3"><span class="chip" style="left:58%;top:18%"></span><span class="chip" style="left:20%;top:56%"></span></div>
+          <div class="plate" data-layer="0" data-kind="money" data-label="Kovra Pay" style="--i:4"><span class="chip" style="left:34%;top:38%;width:34%"></span></div>
+        </div>
+      </div>
+      <ul class="arch-list">
+        <li class="arch-item" data-kind="money"><button aria-expanded="false"><span class="arch-dot"></span><span class="arch-title">Kovra Pay</span><span class="arch-desc">A payment gateway on top of the chain: hosted checkout, payment links, invoices, subscriptions, and payouts to bank accounts in 38 countries.</span></button></li>
+        <li class="arch-item" data-kind="money"><button aria-expanded="false"><span class="arch-dot"></span><span class="arch-title">Payment programs</span><span class="arch-desc">Escrow, refunds, recurring streams and fee sponsorship live in native programs, so every wallet and app gets the same behaviour without writing it again.</span></button></li>
+        <li class="arch-item" data-kind="machine"><button aria-expanded="false"><span class="arch-dot"></span><span class="arch-title">SVM runtime</span><span class="arch-desc">The Solana Virtual Machine with parallel execution. Programs written for Solana, including Anchor programs, deploy byte for byte.</span></button></li>
+        <li class="arch-item" data-kind="core"><button aria-expanded="false"><span class="arch-dot"></span><span class="arch-title">Kiln consensus</span><span class="arch-desc">A pipelined BFT protocol with 400 ms slots and deterministic finality in about 0.8 seconds. Once a payment is final, nobody can roll it back.</span></button></li>
+        <li class="arch-item" data-kind="machine"><button aria-expanded="false"><span class="arch-dot"></span><span class="arch-title">Spark networking</span><span class="arch-desc">Erasure-coded block propagation over QUIC with stake-weighted bandwidth, so a busy token launch can't crowd out someone paying at a checkout.</span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="sol-title">
+  <div class="wrap split">
+    <div class="col-text">
+      <h2 class="h-lg" id="sol-title">Already on Solana? Change one line.</h2>
+      <p class="mt-2">Kovra speaks the same JSON-RPC, uses the same account model and accepts the same keypairs. Your programs, wallets and scripts keep working. Point them at a Kovra endpoint and redeploy.</p>
+      <ul class="agent-points">
+        <li>Anchor and native Rust programs deploy unchanged</li>
+        <li>SPL Token and Token-2022 work out of the box</li>
+        <li><code>@solana/web3.js</code> and the Solana CLI connect directly</li>
+        <li>Existing wallets work once they add a custom RPC</li>
+      </ul>
+      <p class="mt-3"><a class="link" href="/docs/solana/migrating-programs">Read the migration guide</a></p>
+    </div>
+    <div class="col-media">
+      <div class="code">
+        <div class="code-bar"><span>connection.ts</span><button class="copy-btn" type="button"></button></div>
+<pre data-lang="ts" data-raw><span class="tok-k">import</span> { Connection, PublicKey } <span class="tok-k">from</span> <span class="tok-s">"@solana/web3.js"</span>;
+
+<span class="ln-del"><span class="tok-k">const</span> RPC = <span class="tok-s">"https://api.mainnet-beta.solana.com"</span>;</span><span class="ln-add"><span class="tok-k">const</span> RPC = <span class="tok-s">"https://rpc.kovra.network"</span>;</span>
+<span class="tok-k">const</span> connection = <span class="tok-k">new</span> <span class="tok-f">Connection</span>(RPC, <span class="tok-s">"confirmed"</span>);
+
+<span class="tok-c">// Everything below is unchanged.</span>
+<span class="tok-k">const</span> owner = <span class="tok-k">new</span> <span class="tok-f">PublicKey</span>(process.env.MERCHANT_WALLET!);
+<span class="tok-k">const</span> balance = <span class="tok-k">await</span> connection.<span class="tok-f">getBalance</span>(owner);
+<span class="tok-k">const</span> slot = <span class="tok-k">await</span> connection.<span class="tok-f">getSlot</span>(<span class="tok-s">"finalized"</span>);</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="pay-title">
+  <div class="wrap split reverse">
+    <div class="col-media">
+      <div class="tilt-scene">
+        <div class="checkout" data-tilt data-state="idle">
+          <div class="co-merchant">
+            <div class="co-logo" aria-hidden="true">N</div>
+            <div><div class="co-name">Northwind Coffee</div><div class="co-sub">Order 4821</div></div>
+          </div>
+          <div class="co-amount num">4.20 <small>USDC</small></div>
+          <div class="co-sub">Flat white and a cardamom bun</div>
+          <div style="height:18px"></div>
+          <div class="co-line"><span>Subtotal</span><b>$4.20</b></div>
+          <div class="co-line"><span>Network fee</span><b>Paid by merchant</b></div>
+          <button class="co-pay" type="button"><span class="spinner" aria-hidden="true"></span><span class="co-pay-label">Pay with Kovra Wallet</span></button>
+          <div class="co-receipt" aria-live="polite">Signature <code class="co-sig">5Xq9tR…mP2vLk</code><br>Final in slot 61,204,918. Receipt sent to the customer.</div>
+          <div class="co-foot"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>Secured by Kovra Pay</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-text">
+      <h2 class="h-lg" id="pay-title">A payment gateway that settles in under a second.</h2>
+      <p class="mt-2">Kovra Pay gives you hosted checkout, payment links, subscriptions and payouts, with the chain underneath doing the settling. Customers pay from any wallet or with a card through an on-ramp. You get the money in your balance before they've put their phone away.</p>
+      <p class="small dim">Press the button on the checkout to try it.</p>
+      <div class="flex-actions mt-3">
+        <a class="btn btn-primary" href="/payments/">Explore Kovra Pay</a>
+        <a class="btn btn-ghost" href="/docs/payments/checkout">Checkout docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="agents-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="h-xl" id="agents-title">Built for software that pays its own way.</h2>
+      <p class="lede">AI agents now buy API calls, data and compute on their own. Kovra gives them wallets with limits that the network enforces, not a promise written into a prompt.</p>
+    </div>
+    <div class="split">
+      <div class="col-text">
+        <ul class="agent-points mt-0">
+          <li><b>Spending policies on chain</b>Cap spend per transaction, per day and per merchant. Anything outside the policy fails at the protocol level.</li>
+          <li><b>Pay per request over HTTP 402</b>A server replies 402 Payment Required with a price. The agent pays and retries. No API keys and no monthly invoices.</li>
+          <li><b>An MCP server, included</b>Connect any MCP-compatible agent to Kovra with a single config block and give it a wallet you control.</li>
+        </ul>
+        <p class="mt-3"><a class="link" href="/docs/agents/overview">Read the agent payments guide</a></p>
+      </div>
+      <div class="col-media">
+        <div class="code" data-tabs>
+          <div class="code-bar">
+            <div class="code-tabs" role="tablist">
+              <button class="code-tab" role="tab" aria-selected="true" type="button">policy.ts</button>
+              <button class="code-tab" role="tab" aria-selected="false" type="button">agent.ts</button>
+            </div>
+            <button class="copy-btn" type="button"></button>
+          </div>
+<pre data-lang="ts">import { Kovra } from "@kovra/sdk";
+
+const kovra = new Kovra({ cluster: "mainnet" });
+
+// A wallet your agent can use, with limits it can't change.
+const wallet = await kovra.agents.createWallet({
+  owner: treasury.publicKey,
+  policy: {
+    perTransaction: "2.00 USDC",
+    perDay: "50.00 USDC",
+    allowMerchants: ["api.weatherline.dev", "data.northbeam.io"],
+    expiresAt: "2027-01-31",
+  },
+});
+
+console.log(wallet.address); // fund it, then hand it to the agent</pre>
+<pre data-lang="ts" hidden>import { payFetch } from "@kovra/agent";
+
+// payFetch works like fetch. On a 402 it reads the price,
+// checks it against the wallet policy, pays and retries.
+const res = await payFetch("https://api.weatherline.dev/v1/forecast?city=Lisbon", {
+  wallet: agentWallet,
+  maxPrice: "0.05 USDC",
+});
+
+const forecast = await res.json();
+console.log(res.headers.get("x-kovra-receipt"));
+// =&gt; 3vQb…9kTz (final in 0.79s, paid 0.002 USDC)</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="sec-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="h-xl" id="sec-title">Security you can check for yourself.</h2>
+      <p class="lede">Payment infrastructure has to hold up when someone is actively trying to break it. Here's where Kovra stands today, and where the evidence lives.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="fact-value num">1,148</div><div class="fact-label">validators in 43 countries. None holds more than 2.1% of stake.</div></div>
+      <div class="fact"><div class="fact-value num">27</div><div class="fact-label">operators would have to collude to halt the chain (the Nakamoto coefficient).</div></div>
+      <div class="fact"><div class="fact-value num">4</div><div class="fact-label">independent audits of consensus and payment programs, published in full on GitHub.</div></div>
+      <div class="fact"><div class="fact-value num">$1M</div><div class="fact-label">top bug bounty, for a critical consensus or loss-of-funds bug.</div></div>
+    </div>
+    <p class="mt-3"><a class="link" href="/docs/security/security-model">Read the security model</a></p>
+  </div>
+</section>
+
+<section class="band cta" aria-labelledby="cta-title">
+  <div class="wrap cta-inner">
+    <div>
+      <h2 class="h-xl" id="cta-title">Send your first payment in five minutes.</h2>
+      <p class="lede mt-2">The starter app comes with a funded devnet wallet, a working checkout and webhooks already wired up.</p>
+      <div class="flex-actions mt-3">
+        <a class="btn btn-primary" href="/docs/getting-started/quickstart">Start building</a>
+        <a class="btn btn-ghost" href="https://github.com/Khushalseth / kovra_labs" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+    </div>
+    <div>
+      <div class="terminal">
+        <div class="terminal-bar"><i></i><i></i><i></i><span>Terminal</span></div>
+<pre><span class="t-prompt">$ </span>npm create kovra-app@latest my-shop
+<span class="t-ok">✔</span> Created my-shop with Kovra Pay checkout
+<span class="t-prompt">$ </span>cd my-shop &amp;&amp; npm run dev
+  Devnet wallet funded with <span class="t-money">100.00 USDC</span>
+  Ready on http://localhost:3000</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" aria-label="Kovra home"><svg viewBox="0 0 158 32" role="img" aria-label="Kovra"><rect x="4" y="3" width="6" height="26" fill="#fff"/><polygon points="12,16 21,3 28.5,3 19.5,16" fill="#FF2E4C"/><polygon points="12,16 19.5,16 28.5,29 21,29" fill="#2B6BFF"/><g fill="#fff" transform="translate(38 0)"><rect x="0" y="5" width="4.6" height="22"/><polygon points="6,16 13.6,5 19.6,5 12,16"/><polygon points="6,16 12,16 19.6,27 13.6,27"/><path fill-rule="evenodd" d="M31.5 5h8a8 8 0 0 1 8 8v6a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8v-6a8 8 0 0 1 8-8Zm.4 4.6a3.8 3.8 0 0 0-3.8 3.8v5.2a3.8 3.8 0 0 0 3.8 3.8h7.2a3.8 3.8 0 0 0 3.8-3.8v-5.2a3.8 3.8 0 0 0-3.8-3.8Z"/><polygon points="51,5 56,5 61.5,21.2 67,5 72,5 64,27 59,27"/><path fill-rule="evenodd" d="M76 5h11.5a6.6 6.6 0 0 1 2.2 12.8L94.6 27h-5.2l-4.4-8.8h-4.4V27H76Zm4.6 4.4v4.6h6.6a2.3 2.3 0 0 0 0-4.6Z"/><path fill-rule="evenodd" d="M104.6 5h5.4l8.4 22h-5l-1.7-4.6h-9l-1.7 4.6h-5Zm2.7 6.4-3 7.2h6Z"/></g></svg></a>
+        <p>A layer 1 network for payments. Solana-compatible, open source, and final in under a second.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Network</h4>
+        <ul>
+          <li><a href="/#architecture">Architecture</a></li>
+          <li><a href="/docs/security/security-model">Security</a></li>
+          <li><a href="/docs/validators/run-a-validator">Run a validator</a></li>
+          <li><a href="/docs/architecture/tokenomics">KOV token</a></li>
+          <li><a href="/brand/">Brand kit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Build</h4>
+        <ul>
+          <li><a href="/docs/">Documentation</a></li>
+          <li><a href="/docs/getting-started/quickstart">Quickstart</a></li>
+          <li><a href="/docs/getting-started/networks">RPC endpoints</a></li>
+          <li><a href="/docs/sdks/typescript">SDKs</a></li>
+          <li><a href="https://github.com/Khushalseth / kovra_labs">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Payments</h4>
+        <ul>
+          <li><a href="/payments/">Kovra Pay</a></li>
+          <li><a href="/payments/#pricing">Pricing</a></li>
+          <li><a href="/docs/payments/checkout">Checkout</a></li>
+          <li><a href="/docs/payments/webhooks">Webhooks</a></li>
+          <li><a href="/docs/agents/overview">Agent payments</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="/ecosystem/">Ecosystem</a></li>
+          <li><a href="/developers/#grants">Grants</a></li>
+          <li><a href="/docs/security/bug-bounty">Bug bounty</a></li>
+          <li><a href="/docs/resources/changelog">Changelog</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>&copy; <span data-year>2026</span> Kovra Labs. Kovra is a fictional network created for product demonstrations.</span>
+      <span><span class="status-dot"></span>All systems normal</span>
+      <div class="footer-social">
+        <a href="https://github.com/Khushalseth / kovra_labs" aria-label="GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/globe.js" defer></script>
+</body>
+</html>

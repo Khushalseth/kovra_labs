@@ -1,0 +1,88 @@
+{
+  "sections": [
+    {
+      "title": "Getting started",
+      "items": [
+        { "title": "Introduction", "path": "getting-started/introduction", "description": "What Kovra is, who it's for, and how the pieces fit." },
+        { "title": "Quickstart", "path": "getting-started/quickstart", "description": "Send a payment on devnet in five minutes." },
+        { "title": "Networks and endpoints", "path": "getting-started/networks", "description": "Mainnet, testnet and devnet URLs, chain parameters and faucets." },
+        { "title": "Core concepts", "path": "getting-started/core-concepts", "description": "Accounts, programs, slots, commitment levels and fees." }
+      ]
+    },
+    {
+      "title": "Architecture",
+      "items": [
+        { "title": "Overview", "path": "architecture/overview", "description": "The five layers of Kovra and how a transaction moves through them." },
+        { "title": "Kiln consensus", "path": "architecture/consensus", "description": "Pipelined BFT with 400 ms slots and sub-second finality." },
+        { "title": "SVM runtime", "path": "architecture/runtime", "description": "Parallel execution and Kovra's native payment programs." },
+        { "title": "Fees and payment lanes", "path": "architecture/fees", "description": "Fixed payment fees, stablecoin gas and local fee markets." },
+        { "title": "Spark networking", "path": "architecture/networking", "description": "Block propagation, QUIC and stake-weighted quality of service." },
+        { "title": "KOV token", "path": "architecture/tokenomics", "description": "Supply, issuance, staking rewards and fee burn." }
+      ]
+    },
+    {
+      "title": "Solana compatibility",
+      "items": [
+        { "title": "Compatibility", "path": "solana/compatibility", "description": "What works unchanged and the few things that differ." },
+        { "title": "Migrating programs", "path": "solana/migrating-programs", "description": "Deploy an Anchor program to Kovra step by step." },
+        { "title": "RPC reference", "path": "solana/rpc-reference", "description": "Standard JSON-RPC methods plus Kovra extensions." }
+      ]
+    },
+    {
+      "title": "Kovra Pay",
+      "items": [
+        { "title": "Payments overview", "path": "payments/overview", "description": "How the gateway works, test mode and API keys." },
+        { "title": "Accept a payment", "path": "payments/checkout", "description": "Hosted checkout from server to webhook." },
+        { "title": "Payment links and invoices", "path": "payments/payment-links", "description": "No-code links and invoices with due dates." },
+        { "title": "Subscriptions", "path": "payments/subscriptions", "description": "Recurring charges with capped allowances." },
+        { "title": "Refunds and disputes", "path": "payments/refunds-and-disputes", "description": "Refunds, escrow and the dispute process." },
+        { "title": "Payouts and settlement", "path": "payments/payouts", "description": "Move funds to wallets or bank accounts." },
+        { "title": "Webhooks", "path": "payments/webhooks", "description": "Events, signatures, retries and testing." },
+        { "title": "API reference", "path": "payments/api-reference", "description": "Every endpoint, object and error code." }
+      ]
+    },
+    {
+      "title": "SDKs and tools",
+      "items": [
+        { "title": "TypeScript SDK", "path": "sdks/typescript", "description": "@kovra/sdk, @kovra/pay and @kovra/agent." },
+        { "title": "Rust crate", "path": "sdks/rust", "description": "kovra-sdk for programs and backends." },
+        { "title": "Python SDK", "path": "sdks/python", "description": "kovra-pay for servers and notebooks." },
+        { "title": "Kovra CLI", "path": "sdks/cli", "description": "Keys, transfers, deploys and staking from the terminal." }
+      ]
+    },
+    {
+      "title": "AI agents",
+      "items": [
+        { "title": "Agent payments overview", "path": "agents/overview", "description": "Why agents need their own wallets and how Kovra helps." },
+        { "title": "Agent wallets and policies", "path": "agents/agent-wallets", "description": "Spending limits enforced by the network." },
+        { "title": "Pay per request (HTTP 402)", "path": "agents/http-402", "description": "Charge for API calls without keys or invoices." },
+        { "title": "MCP server", "path": "agents/mcp-server", "description": "Connect MCP-compatible agents to Kovra." }
+      ]
+    },
+    {
+      "title": "Security",
+      "items": [
+        { "title": "Security model", "path": "security/security-model", "description": "Threat model, assumptions and guarantees." },
+        { "title": "Key management", "path": "security/key-management", "description": "Storing keys for wallets, servers and validators." },
+        { "title": "Audits", "path": "security/audits", "description": "Independent reviews and their findings." },
+        { "title": "Bug bounty", "path": "security/bug-bounty", "description": "Rewards, scope and how to report." }
+      ]
+    },
+    {
+      "title": "Validators",
+      "items": [
+        { "title": "Run a validator", "path": "validators/run-a-validator", "description": "Join testnet, then mainnet." },
+        { "title": "Hardware requirements", "path": "validators/hardware", "description": "What to buy or rent." },
+        { "title": "Staking and rewards", "path": "validators/staking", "description": "Delegation, commission and slashing." }
+      ]
+    },
+    {
+      "title": "Resources",
+      "items": [
+        { "title": "FAQ", "path": "resources/faq", "description": "Short answers to common questions." },
+        { "title": "Glossary", "path": "resources/glossary", "description": "Terms used across the docs." },
+        { "title": "Changelog", "path": "resources/changelog", "description": "Network and SDK releases." }
+      ]
+    }
+  ]
+}

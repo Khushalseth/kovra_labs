@@ -1,0 +1,64 @@
+{
+  "$schema": "./network.schema.json",
+  "cluster": "mainnet",
+  "name": "Kovra Mainnet",
+  "genesisHash": "KvMa1nGk3sQ8vR2tYwP9xZb4cN7mH5jL6eF1aD3uT7tQe",
+  "launched": "2026-01-14T16:00:00Z",
+  "softwareVersion": "1.4.2",
+  "rpc": "https://rpc.kovra.network",
+  "ws": "wss://rpc.kovra.network",
+  "entrypoints": [
+    "entrypoint.kovra.network:8001",
+    "entrypoint2.kovra.network:8001",
+    "entrypoint3.kovra.network:8001"
+  ],
+  "explorer": "https://explorer.kovra.network",
+  "faucet": null,
+  "unlockSchedules": {
+    "coreContributors": "KvCore7uNLk9mQ2pX4tR8vB3yH6sD1fG5aJ2eU9cW3zA",
+    "investors": "KvVst5tRs8mQ2pX4tN7vB3yH6sD1fG5aJ2eU9cW3zKe",
+    "foundation": "KvFnd8tN2mQ5pX4tR7vB3yH6sD1fG9aJ2eU4cW3zMx",
+    "community": "KvCmty4kQ9pX2tR8vB3yH6sD1fG5aJ7eU2cW3zNb5r"
+  },
+  "parameters": {
+    "slotMs": 400,
+    "slotsPerLeader": 4,
+    "slotsPerEpoch": 432000,
+    "blockComputeLimit": 96000000,
+    "txComputeLimit": 1400000,
+    "paymentLaneShare": 0.3,
+    "baseFeeUsd": "0.0001",
+    "feeCurrencies": [
+      "KOV",
+      "USDC",
+      "USDT",
+      "EURC"
+    ],
+    "feeSplit": {
+      "burn": 0.4,
+      "leader": 0.5,
+      "treasury": 0.1
+    },
+    "nativeToken": {
+      "symbol": "KOV",
+      "decimals": 9,
+      "smallestUnit": "grain"
+    },
+    "commitmentTimingsMs": {
+      "processed": 150,
+      "confirmed": 400,
+      "finalized": 800
+    },
+    "programs": {
+      "kovraPay": "KvPay1111111111111111111111111111111111111",
+      "escrow": "KvEscrow11111111111111111111111111111111111",
+      "stream": "KvStream1111111111111111111111111111111111",
+      "agent": "KvAgent111111111111111111111111111111111111",
+      "feeSponsor": "KvSponsor11111111111111111111111111111111",
+      "token": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "token2022": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "associatedToken": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "memo": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+    }
+  }
+}

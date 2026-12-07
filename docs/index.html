@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kovra Docs</title>
+<meta name="description" content="Documentation for the Kovra network and Kovra Pay: quickstart, architecture, Solana compatibility, payments API, AI agent payments, security and validators.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://kovra.vercel.app/docs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kovra">
+<meta property="og:title" content="Kovra Docs">
+<meta property="og:description" content="Documentation for the Kovra network and Kovra Pay: quickstart, architecture, Solana compatibility, payments API, AI agent payments, security and validators.">
+<meta property="og:url" content="https://kovra.vercel.app/docs/">
+<meta property="og:image" content="https://kovra.vercel.app/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kovra Docs">
+<meta name="twitter:description" content="Documentation for the Kovra network and Kovra Pay: quickstart, architecture, Solana compatibility, payments API, AI agent payments, security and validators.">
+<meta name="twitter:image" content="https://kovra.vercel.app/assets/img/og.png">
+<link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/css/kovra.css">
+<link rel="stylesheet" href="/assets/css/docs.css">
+</head>
+<body class="docs-body" data-github="https://github.com/Khushalseth / kovra_labs">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="nav-logo" href="/" aria-label="Kovra home"><svg viewBox="0 0 158 32" role="img" aria-label="Kovra"><rect x="4" y="3" width="6" height="26" fill="#fff"/><polygon points="12,16 21,3 28.5,3 19.5,16" fill="#FF2E4C"/><polygon points="12,16 19.5,16 28.5,29 21,29" fill="#2B6BFF"/><g fill="#fff" transform="translate(38 0)"><rect x="0" y="5" width="4.6" height="22"/><polygon points="6,16 13.6,5 19.6,5 12,16"/><polygon points="6,16 12,16 19.6,27 13.6,27"/><path fill-rule="evenodd" d="M31.5 5h8a8 8 0 0 1 8 8v6a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8v-6a8 8 0 0 1 8-8Zm.4 4.6a3.8 3.8 0 0 0-3.8 3.8v5.2a3.8 3.8 0 0 0 3.8 3.8h7.2a3.8 3.8 0 0 0 3.8-3.8v-5.2a3.8 3.8 0 0 0-3.8-3.8Z"/><polygon points="51,5 56,5 61.5,21.2 67,5 72,5 64,27 59,27"/><path fill-rule="evenodd" d="M76 5h11.5a6.6 6.6 0 0 1 2.2 12.8L94.6 27h-5.2l-4.4-8.8h-4.4V27H76Zm4.6 4.4v4.6h6.6a2.3 2.3 0 0 0 0-4.6Z"/><path fill-rule="evenodd" d="M104.6 5h5.4l8.4 22h-5l-1.7-4.6h-9l-1.7 4.6h-5Zm2.7 6.4-3 7.2h6Z"/></g></svg></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="/">Network</a></li>
+        <li><a href="/payments/">Payments</a></li>
+        <li><a href="/developers/">Developers</a></li>
+        <li><a href="/ecosystem/">Ecosystem</a></li>
+        <li><a href="/docs/" aria-current="page">Docs</a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <a class="nav-icon" href="https://github.com/Khushalseth / kovra_labs" aria-label="Kovra on GitHub" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="/docs/getting-started/quickstart">Start building</a>
+    </div>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-panel">
+    <a class="m-link" href="/">Network</a>
+    <a class="m-link" href="/payments/">Payments</a>
+    <a class="m-link" href="/developers/">Developers</a>
+    <a class="m-link" href="/ecosystem/">Ecosystem</a>
+    <a class="m-link" href="/docs/">Docs</a>
+    <a class="m-link" href="https://github.com/Khushalseth / kovra_labs">GitHub</a>
+    <a class="btn btn-primary" href="/docs/getting-started/quickstart">Start building</a>
+</div>
+<div class="docs-shell">
+  <button class="docs-menu-btn" type="button" aria-controls="docs-side"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h12M2 12h12"/></svg>Menu</button>
+  <aside class="docs-side" id="docs-side" aria-label="Documentation">
+    <button class="search-trigger" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>Search docs<kbd>&#8984;K</kbd></button>
+    <nav id="side-nav"></nav>
+  </aside>
+  <main class="docs-main" id="main">
+    <article class="doc" id="doc"><div class="doc-loading">Loading…</div></article>
+  </main>
+  <aside class="docs-toc" id="toc" aria-label="On this page"></aside>
+</div>
+<div class="search-modal" id="search" role="dialog" aria-modal="true" aria-label="Search documentation">
+  <div class="search-box">
+    <div class="search-input-row"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><input class="search-input" id="search-input" type="search" placeholder="Search guides, APIs and concepts" autocomplete="off" aria-label="Search"><span class="search-esc">Esc</span></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/docs.js" defer></script>
+</body>
+</html>

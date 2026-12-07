@@ -1,0 +1,592 @@
+openapi: 3.1.0
+info:
+  title: Kovra Pay API
+  version: "2026-09-01"
+  summary: Accept payments, issue refunds and send payouts on the Kovra network.
+  description: |
+    The Kovra Pay API is a REST API with JSON bodies. Amounts are decimal strings.
+    Test keys (`sk_test_`) operate on devnet; live keys (`sk_live_`) on mainnet.
+
+    Guides: https://kovra.vercel.app/docs/payments/overview
+  contact:
+    name: Kovra Pay support
+    email: support@pay.kovra.network
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: https://api.pay.kovra.network/v1
+    description: Kovra Pay API (test and live, selected by key)
+security:
+  - bearerAuth: []
+tags:
+  - name: Payments
+  - name: Refunds
+  - name: Payment links
+  - name: Invoices
+  - name: Subscriptions
+  - name: Payouts
+  - name: Balance
+  - name: Webhooks
+  - name: Events
+
+paths:
+  /payments:
+    post:
+      tags: [Payments]
+      operationId: createPayment
+      summary: Create a payment
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PaymentCreate" }
+            example:
+              amount: "4.20"
+              currency: USDC
+              description: Order 4821
+              success_url: https://shop.example/orders/4821
+              metadata: { orderId: "4821" }
+      responses:
+        "200":
+          description: The created payment
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        default: { $ref: "#/components/responses/Error" }
+    get:
+      tags: [Payments]
+      operationId: listPayments
+      summary: List payments
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: "#/components/schemas/PaymentStatus" }
+        - name: created[gte]
+          in: query
+          schema: { type: integer }
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/StartingAfter"
+      responses:
+        "200":
+          description: A page of payments
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ListEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/Payment" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /payments/{id}:
+    get:
+      tags: [Payments]
+      operationId: retrievePayment
+      summary: Retrieve a payment
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: The payment
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /payments/{id}/cancel:
+    post:
+      tags: [Payments]
+      operationId: cancelPayment
+      summary: Cancel an unpaid payment
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: The canceled payment
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payment" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /refunds:
+    post:
+      tags: [Refunds]
+      operationId: createRefund
+      summary: Refund a payment
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payment]
+              properties:
+                payment: { type: string, example: pay_8sK2pQ }
+                amount: { $ref: "#/components/schemas/Amount" }
+                reason:
+                  type: string
+                  enum: [requested_by_customer, duplicate, missing_item, other]
+                metadata: { $ref: "#/components/schemas/Metadata" }
+      responses:
+        "200":
+          description: The refund
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Refund" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /refunds/{id}:
+    get:
+      tags: [Refunds]
+      operationId: retrieveRefund
+      summary: Retrieve a refund
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: The refund
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Refund" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /payment_links:
+    post:
+      tags: [Payment links]
+      operationId: createPaymentLink
+      summary: Create a payment link
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, currency]
+              properties:
+                name: { type: string }
+                amount: { $ref: "#/components/schemas/Amount" }
+                currency: { $ref: "#/components/schemas/Currency" }
+                max_payments: { type: integer, minimum: 1 }
+                expires_at: { type: integer }
+                collect:
+                  type: object
+                  properties:
+                    email: { type: boolean }
+                    shipping_address: { type: boolean }
+                metadata: { $ref: "#/components/schemas/Metadata" }
+      responses:
+        "200":
+          description: The payment link
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PaymentLink" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /invoices:
+    post:
+      tags: [Invoices]
+      operationId: createInvoice
+      summary: Create an invoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [customer, currency, line_items]
+              properties:
+                customer:
+                  type: object
+                  required: [email]
+                  properties:
+                    email: { type: string, format: email }
+                    name: { type: string }
+                currency: { $ref: "#/components/schemas/Currency" }
+                due_date: { type: string, format: date }
+                memo: { type: string }
+                line_items:
+                  type: array
+                  items:
+                    type: object
+                    required: [description]
+                    properties:
+                      description: { type: string }
+                      amount: { $ref: "#/components/schemas/Amount" }
+                      quantity: { type: integer }
+                      unit_amount: { $ref: "#/components/schemas/Amount" }
+      responses:
+        "200":
+          description: The invoice (status `draft`)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Invoice" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /invoices/{id}/send:
+    post:
+      tags: [Invoices]
+      operationId: sendInvoice
+      summary: Email an invoice to the customer
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: The invoice (status `open`)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Invoice" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /plans:
+    post:
+      tags: [Subscriptions]
+      operationId: createPlan
+      summary: Create a subscription plan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, amount, currency, interval]
+              properties:
+                name: { type: string }
+                amount: { $ref: "#/components/schemas/Amount" }
+                currency: { $ref: "#/components/schemas/Currency" }
+                interval: { type: string, enum: [day, week, month, year] }
+                interval_count: { type: integer, default: 1 }
+                trial_days: { type: integer, default: 0 }
+      responses:
+        "200":
+          description: The plan
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Plan" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /subscriptions/{id}:
+    get:
+      tags: [Subscriptions]
+      operationId: retrieveSubscription
+      summary: Retrieve a subscription
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: The subscription
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Subscription" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /subscriptions/{id}/cancel:
+    post:
+      tags: [Subscriptions]
+      operationId: cancelSubscription
+      summary: Cancel a subscription
+      parameters: [{ $ref: "#/components/parameters/Id" }]
+      responses:
+        "200":
+          description: The canceled subscription
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Subscription" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /payouts:
+    post:
+      tags: [Payouts]
+      operationId: createPayout
+      summary: Send a payout
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, currency, destination]
+              properties:
+                amount: { $ref: "#/components/schemas/Amount" }
+                currency: { $ref: "#/components/schemas/Currency" }
+                destination:
+                  oneOf:
+                    - type: object
+                      required: [type, address]
+                      properties:
+                        type: { const: wallet }
+                        address: { type: string }
+                    - type: object
+                      required: [type, id]
+                      properties:
+                        type: { const: bank_account }
+                        id: { type: string, example: ba_9Lk2 }
+                description: { type: string }
+      responses:
+        "200":
+          description: The payout
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Payout" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /balance:
+    get:
+      tags: [Balance]
+      operationId: retrieveBalance
+      summary: Retrieve your balance
+      responses:
+        "200":
+          description: Available and pending funds
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  available:
+                    type: array
+                    items: { $ref: "#/components/schemas/Money" }
+                  pending:
+                    type: array
+                    items: { $ref: "#/components/schemas/Money" }
+        default: { $ref: "#/components/responses/Error" }
+
+  /webhook_endpoints:
+    post:
+      tags: [Webhooks]
+      operationId: createWebhookEndpoint
+      summary: Register a webhook endpoint
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url, events]
+              properties:
+                url: { type: string, format: uri }
+                events:
+                  type: array
+                  items: { type: string, example: payment.settled }
+      responses:
+        "200":
+          description: The endpoint, including its signing secret (shown once)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id: { type: string, example: we_4Tq9 }
+                  url: { type: string }
+                  events: { type: array, items: { type: string } }
+                  secret: { type: string, example: whsec_7Yq2 }
+        default: { $ref: "#/components/responses/Error" }
+
+  /events:
+    get:
+      tags: [Events]
+      operationId: listEvents
+      summary: List events from the last 30 days
+      parameters:
+        - name: type
+          in: query
+          schema: { type: string }
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/StartingAfter"
+      responses:
+        "200":
+          description: A page of events
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/ListEnvelope"
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: "#/components/schemas/Event" }
+        default: { $ref: "#/components/responses/Error" }
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      description: Your secret key, `sk_test_…` or `sk_live_…`.
+
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: { type: string, maxLength: 255 }
+      description: Repeating a request with the same key within 24 hours returns the original response.
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+    StartingAfter:
+      name: starting_after
+      in: query
+      schema: { type: string }
+
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Amount:
+      type: string
+      pattern: '^\d+(\.\d{1,9})?$'
+      example: "4.20"
+    Currency:
+      type: string
+      enum: [USDC, USDT, EURC, KOV]
+    Metadata:
+      type: object
+      maxProperties: 20
+      additionalProperties: { type: string, maxLength: 500 }
+    Money:
+      type: object
+      properties:
+        currency: { $ref: "#/components/schemas/Currency" }
+        amount: { $ref: "#/components/schemas/Amount" }
+    ListEnvelope:
+      type: object
+      properties:
+        object: { const: list }
+        has_more: { type: boolean }
+    PaymentStatus:
+      type: string
+      enum: [requires_payment, processing, settled, expired, canceled, refunded, partially_refunded]
+    PaymentCreate:
+      type: object
+      required: [amount, currency]
+      properties:
+        amount: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        description: { type: string, maxLength: 500 }
+        success_url: { type: string, format: uri }
+        cancel_url: { type: string, format: uri }
+        customer_email: { type: string, format: email }
+        expires_in: { type: integer, minimum: 60, maximum: 86400, default: 1800 }
+        sponsor_fees: { type: boolean, default: true }
+        escrow:
+          type: object
+          properties:
+            release_after_days: { type: integer, minimum: 1, maximum: 90 }
+            arbiter: { type: string, description: "`kovra_pay` or an arbiter address" }
+        metadata: { $ref: "#/components/schemas/Metadata" }
+    Payment:
+      type: object
+      properties:
+        id: { type: string, example: pay_8sK2pQ }
+        object: { const: payment }
+        status: { $ref: "#/components/schemas/PaymentStatus" }
+        amount: { $ref: "#/components/schemas/Amount" }
+        amount_refunded: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        description: { type: [string, "null"] }
+        checkout_url: { type: string, format: uri }
+        intent_address: { type: string, description: On-chain payment intent account }
+        payer: { type: [string, "null"] }
+        signature: { type: [string, "null"] }
+        slot: { type: [integer, "null"] }
+        fee: { $ref: "#/components/schemas/Money" }
+        expires_at: { type: integer }
+        metadata: { $ref: "#/components/schemas/Metadata" }
+        livemode: { type: boolean }
+        created: { type: integer }
+    Refund:
+      type: object
+      properties:
+        id: { type: string, example: re_2Hx7 }
+        object: { const: refund }
+        payment: { type: string }
+        amount: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        status: { type: string, enum: [pending, settled, failed] }
+        reason: { type: [string, "null"] }
+        signature: { type: [string, "null"] }
+        created: { type: integer }
+    PaymentLink:
+      type: object
+      properties:
+        id: { type: string, example: plink_5Rt8 }
+        object: { const: payment_link }
+        url: { type: string, format: uri }
+        active: { type: boolean }
+        name: { type: string }
+        amount: { type: [string, "null"] }
+        currency: { $ref: "#/components/schemas/Currency" }
+    Invoice:
+      type: object
+      properties:
+        id: { type: string, example: inv_3Kp1 }
+        object: { const: invoice }
+        status: { type: string, enum: [draft, open, paid, overdue, void] }
+        total: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        due_date: { type: string, format: date }
+        hosted_url: { type: string, format: uri }
+    Plan:
+      type: object
+      properties:
+        id: { type: string, example: plan_pro }
+        name: { type: string }
+        amount: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        interval: { type: string }
+    Subscription:
+      type: object
+      properties:
+        id: { type: string, example: sub_6Wn2 }
+        object: { const: subscription }
+        status: { type: string, enum: [trialing, active, past_due, canceled, revoked] }
+        plan: { type: string }
+        allowance_address: { type: string, description: Stream program allowance account }
+        current_period_end: { type: integer }
+    Payout:
+      type: object
+      properties:
+        id: { type: string, example: po_1Fz8 }
+        object: { const: payout }
+        status: { type: string, enum: [pending, in_transit, paid, failed] }
+        amount: { $ref: "#/components/schemas/Amount" }
+        currency: { $ref: "#/components/schemas/Currency" }
+        destination: { type: object }
+        arrival_estimate: { type: integer }
+    Event:
+      type: object
+      properties:
+        id: { type: string, example: evt_3Lq8yXr2 }
+        type: { type: string, example: payment.settled }
+        created: { type: integer }
+        livemode: { type: boolean }
+        data: { type: object }
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          required: [type, message]
+          properties:
+            type:
+              type: string
+              enum: [invalid_request_error, authentication_error, permission_error, idempotency_error, rate_limit_error, api_error]
+            code: { type: string, example: amount_too_small }
+            message: { type: string }
+            param: { type: [string, "null"] }

@@ -1,0 +1,55 @@
+{
+  "$schema": "./network.schema.json",
+  "cluster": "devnet",
+  "name": "Kovra Devnet",
+  "genesisHash": "KvDev9Gk3sQ8vR2tYwP9xZb4cN7mH5jL6eF1aD3uxY4p",
+  "softwareVersion": "1.5.0-rc.2",
+  "rpc": "https://rpc.devnet.kovra.network",
+  "ws": "wss://rpc.devnet.kovra.network",
+  "entrypoints": [
+    "entrypoint.devnet.kovra.network:8001"
+  ],
+  "explorer": "https://explorer.kovra.network?cluster=devnet",
+  "faucet": "https://faucet.kovra.network",
+  "parameters": {
+    "slotMs": 400,
+    "slotsPerLeader": 4,
+    "slotsPerEpoch": 432000,
+    "blockComputeLimit": 96000000,
+    "txComputeLimit": 1400000,
+    "paymentLaneShare": 0.3,
+    "baseFeeUsd": "0.0001",
+    "feeCurrencies": [
+      "KOV",
+      "USDC",
+      "USDT",
+      "EURC"
+    ],
+    "feeSplit": {
+      "burn": 0.4,
+      "leader": 0.5,
+      "treasury": 0.1
+    },
+    "nativeToken": {
+      "symbol": "KOV",
+      "decimals": 9,
+      "smallestUnit": "grain"
+    },
+    "commitmentTimingsMs": {
+      "processed": 150,
+      "confirmed": 400,
+      "finalized": 800
+    },
+    "programs": {
+      "kovraPay": "KvPay1111111111111111111111111111111111111",
+      "escrow": "KvEscrow11111111111111111111111111111111111",
+      "stream": "KvStream1111111111111111111111111111111111",
+      "agent": "KvAgent111111111111111111111111111111111111",
+      "feeSponsor": "KvSponsor11111111111111111111111111111111",
+      "token": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "token2022": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "associatedToken": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "memo": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+    }
+  }
+}

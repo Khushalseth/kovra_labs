@@ -1,0 +1,14 @@
+{
+  "name": "kovra-example-checkout-express",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "webhooks": "kovra pay listen --forward-to http://localhost:3000/webhooks/kovra"
+  },
+  "dependencies": {
+    "@kovra/pay": "^1.4.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}

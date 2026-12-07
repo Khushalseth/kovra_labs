@@ -1,0 +1,35 @@
+name: Grant application
+description: Apply for a Kovra builder grant
+title: "[Grant] "
+labels: ["grant"]
+body:
+  - type: input
+    id: project
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options: [Payments, Developer tooling, Agents]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Who is the user and what problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: milestones
+    attributes:
+      label: Milestones and budget
+      description: Two to four shippable milestones, each with a date and amount in USDC.
+    validations:
+      required: true
+  - type: textarea
+    id: team
+    attributes:
+      label: Team and past work

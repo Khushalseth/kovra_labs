@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Khushalseth / kovra_labs/security/advisories/new
+    about: Please report security issues privately.
+  - name: Read the docs
+    url: https://kovra.vercel.app/docs/
+    about: Guides, API reference and FAQ.

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kovra cluster parameters",
+  "type": "object",
+  "required": [
+    "cluster",
+    "name",
+    "genesisHash",
+    "rpc",
+    "parameters"
+  ],
+  "properties": {
+    "cluster": {
+      "enum": [
+        "mainnet",
+        "testnet",
+        "devnet"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "genesisHash": {
+      "type": "string",
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+    },
+    "softwareVersion": {
+      "type": "string"
+    },
+    "rpc": {
+      "type": "string",
+      "format": "uri"
+    },
+    "ws": {
+      "type": "string"
+    },
+    "entrypoints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "parameters": {
+      "type": "object"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" role="img" aria-label="Kovra">
+  <rect x="4" y="3" width="6" height="26" fill="#FFFFFF"/>
+  <polygon points="12,16 21,3 28.5,3 19.5,16" fill="#FF2E4C"/>
+  <polygon points="12,16 19.5,16 28.5,29 21,29" fill="#2B6BFF"/>
+</svg>

@@ -1,0 +1,13 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.devnet]
+tip_jar = "KvTipJar9mQ2pX4tR8vB3yH6sD1fG5aJ2eU9cW3zA7k"
+
+[provider]
+cluster = "https://rpc.devnet.kovra.network"
+wallet = "~/.kovra/id.json"

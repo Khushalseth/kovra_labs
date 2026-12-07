@@ -1,0 +1,27 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Check docs and links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate nav and internal links
+        run: node scripts/check-docs.mjs
+      - name: Validate network parameter files
+        run: |
+          for f in network/mainnet.json network/testnet.json network/devnet.json; do
+            node -e "JSON.parse(require('fs').readFileSync('$f','utf8')); console.log('ok  $f')"
+          done
+      - name: Search index is up to date
+        run: |
+          node scripts/build-search-index.mjs
+          git diff --quiet docs/search-index.json || echo "::warning::docs/search-index.json is out of date. Run: node scripts/build-search-index.mjs"

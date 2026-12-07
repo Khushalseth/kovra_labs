@@ -1,0 +1,14 @@
+{
+  "name": "kovra-example-agent-http-402",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "server": "node server.mjs",
+    "agent": "node agent.mjs"
+  },
+  "dependencies": {
+    "@kovra/agent": "^0.6.0",
+    "@kovra/sdk": "^1.4.2",
+    "express": "^4.21.1"
+  }
+}
