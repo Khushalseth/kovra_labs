@@ -8,7 +8,7 @@ The `kovra` CLI manages keys, sends transactions, deploys programs, runs validat
 curl -sSfL https://release.kovra.network/install | sh
 ```
 
-On Windows, use WSL, or download the installer from the [releases page](https://github.com/Khushalseth / kovra_labs/releases).
+On Windows, use WSL, or download the installer from the [releases page](https://github.com/Khushalseth/kovra_labs/releases).
 
 Update to the latest release at any time:
 

@@ -1,6 +1,6 @@
 # Changelog
 
-Network releases and SDK releases. For the full list of commits, see [GitHub releases](https://github.com/Khushalseth / kovra_labs/releases).
+Network releases and SDK releases. For the full list of commits, see [GitHub releases](https://github.com/Khushalseth/kovra_labs/releases).
 
 ## v1.4.2 — November 18, 2026
 

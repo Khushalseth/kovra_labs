@@ -22,7 +22,7 @@ KOV is Kovra's native token. It's used to stake and secure the network, to pay f
 | Validator delegation program | 6% | Delegated to independent validators; never sold |
 | Community airdrop | 4% | Fully unlocked at mainnet launch |
 
-Every unlock schedule is enforced by Stream program accounts whose addresses are listed in [`network/mainnet.json`](https://github.com/Khushalseth / kovra_labs/blob/main/network/mainnet.json). You can verify remaining balances on the explorer at any time.
+Every unlock schedule is enforced by Stream program accounts whose addresses are listed in [`network/mainnet.json`](https://github.com/Khushalseth/kovra_labs/blob/main/network/mainnet.json). You can verify remaining balances on the explorer at any time.
 
 ## Issuance
 

@@ -1,6 +1,6 @@
 # Kovra Pay API reference
 
-The Kovra Pay API is a REST API with JSON request and response bodies. A machine-readable OpenAPI 3.1 spec is in the repository at [`api/openapi.yaml`](https://github.com/Khushalseth / kovra_labs/blob/main/api/openapi.yaml).
+The Kovra Pay API is a REST API with JSON request and response bodies. A machine-readable OpenAPI 3.1 spec is in the repository at [`api/openapi.yaml`](https://github.com/Khushalseth/kovra_labs/blob/main/api/openapi.yaml).
 
 **Base URL:** `https://api.pay.kovra.network/v1`
 

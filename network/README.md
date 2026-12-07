@@ -3,7 +3,7 @@
 Machine-readable parameters for each Kovra cluster. Tools, wallets and indexers can fetch these files directly from GitHub:
 
 ```text
-https://raw.githubusercontent.com/Khushalseth / kovra_labs/main/network/mainnet.json
+https://raw.githubusercontent.com/Khushalseth/kovra_labs/main/network/mainnet.json
 ```
 
 | File | Cluster |

@@ -58,6 +58,6 @@ There is no admin key that can change balances, pause the chain or upgrade nativ
 
 ## Incident response
 
-Security incidents are handled by the Kovra Security Council: seven people from four organisations, including two independent validators. The council can coordinate an emergency validator release but **can't** sign transactions or change state on its own. Post-mortems are published within 14 days in the [`security/` advisories](https://github.com/Khushalseth / kovra_labs/security/advisories).
+Security incidents are handled by the Kovra Security Council: seven people from four organisations, including two independent validators. The council can coordinate an emergency validator release but **can't** sign transactions or change state on its own. Post-mortems are published within 14 days in the [`security/` advisories](https://github.com/Khushalseth/kovra_labs/security/advisories).
 
 To report a vulnerability, see [Bug bounty](bug-bounty.md).

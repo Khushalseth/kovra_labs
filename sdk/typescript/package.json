@@ -12,7 +12,7 @@
   "files": ["dist", "README.md"],
   "sideEffects": false,
   "engines": { "node": ">=20" },
-  "repository": { "type": "git", "url": "https://github.com/Khushalseth / kovra_labs.git", "directory": "sdk/typescript" },
+  "repository": { "type": "git", "url": "https://github.com/Khushalseth/kovra_labs.git", "directory": "sdk/typescript" },
   "homepage": "https://kovralabs.vercel.app/docs/sdks/typescript",
   "keywords": ["kovra", "solana", "svm", "payments", "stablecoin", "usdc", "agents"],
   "scripts": {

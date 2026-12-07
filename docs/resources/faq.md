@@ -52,7 +52,7 @@ Yes: `kovra airdrop` for KOV and `kovra faucet usdc` for test USDC, on devnet an
 
 ### Where's the source code?
 
-In the [Khushalseth / kovra_labs](https://github.com/Khushalseth / kovra_labs) repository on GitHub, under MIT.
+In the [Khushalseth/kovra_labs](https://github.com/Khushalseth/kovra_labs) repository on GitHub, under MIT.
 
 ## Agents
 

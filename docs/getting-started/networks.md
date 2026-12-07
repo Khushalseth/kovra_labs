@@ -48,7 +48,7 @@ If you hit a limit you'll get HTTP `429` with a `Retry-After` header. For produc
 | Native token | KOV, 9 decimals (1 KOV = 10⁹ grains) |
 | Base fee | 0.0001 USD, settled in KOV or an accepted stablecoin |
 
-The same parameters for every cluster are available as JSON in the [`network/` folder](https://github.com/Khushalseth / kovra_labs/tree/main/network) of the repository.
+The same parameters for every cluster are available as JSON in the [`network/` folder](https://github.com/Khushalseth/kovra_labs/tree/main/network) of the repository.
 
 ## Faucets
 

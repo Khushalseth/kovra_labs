@@ -1,6 +1,6 @@
 # Audits
 
-Every part of Kovra that can move funds has been reviewed by an independent security firm before reaching mainnet. Summaries are below; full findings and fix references are listed in [`audits/`](https://github.com/Khushalseth / kovra_labs/tree/main/audits) in the repository.
+Every part of Kovra that can move funds has been reviewed by an independent security firm before reaching mainnet. Summaries are below; full findings and fix references are listed in [`audits/`](https://github.com/Khushalseth/kovra_labs/tree/main/audits) in the repository.
 
 ## Completed audits
 

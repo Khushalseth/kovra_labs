@@ -8,7 +8,7 @@ Three packages cover most JavaScript and TypeScript work on Kovra. They run in N
 | `@kovra/pay` | Kovra Pay API: payments, refunds, payouts, webhooks |
 | `@kovra/agent` | `payFetch` and helpers for agents paying over HTTP 402 |
 
-The source for `@kovra/sdk` is in [`sdk/typescript`](https://github.com/Khushalseth / kovra_labs/tree/main/sdk/typescript).
+The source for `@kovra/sdk` is in [`sdk/typescript`](https://github.com/Khushalseth/kovra_labs/tree/main/sdk/typescript).
 
 ## Install
 

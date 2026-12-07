@@ -1,6 +1,6 @@
 # Solana compatibility
 
-Kovra aims to be a drop-in target for Solana programs and clients. If something works on Solana mainnet and isn't listed under differences below, it should work on Kovra. If it doesn't, that's a bug. Please [open an issue](https://github.com/Khushalseth / kovra_labs/issues/new?labels=compatibility).
+Kovra aims to be a drop-in target for Solana programs and clients. If something works on Solana mainnet and isn't listed under differences below, it should work on Kovra. If it doesn't, that's a bug. Please [open an issue](https://github.com/Khushalseth/kovra_labs/issues/new?labels=compatibility).
 
 ## What works unchanged
 

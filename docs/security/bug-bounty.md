@@ -30,7 +30,7 @@ Critical rewards are 10% of funds at risk, with a minimum of $100,000 and a maxi
 
 ## How to report
 
-1. Email `security@kovra.network`, encrypted with our PGP key (fingerprint `4A1F 9C3E 7B20 D85E 61A4  F03C 92B7 1D6E 5C08 A3F1`), or use [GitHub private vulnerability reporting](https://github.com/Khushalseth / kovra_labs/security/advisories/new).
+1. Email `security@kovra.network`, encrypted with our PGP key (fingerprint `4A1F 9C3E 7B20 D85E 61A4  F03C 92B7 1D6E 5C08 A3F1`), or use [GitHub private vulnerability reporting](https://github.com/Khushalseth/kovra_labs/security/advisories/new).
 2. Include a description, the impact, and steps or a proof of concept to reproduce it. Test against devnet or a local validator, never mainnet.
 3. Give us reasonable time to fix it before disclosing publicly. We aim for 90 days at most, and usually much less.
 
@@ -47,4 +47,4 @@ We won't take legal action against researchers who act in good faith, follow thi
 
 ## Hall of fame
 
-With their permission, we credit researchers in release notes and in [`SECURITY.md`](https://github.com/Khushalseth / kovra_labs/blob/main/SECURITY.md).
+With their permission, we credit researchers in release notes and in [`SECURITY.md`](https://github.com/Khushalseth/kovra_labs/blob/main/SECURITY.md).

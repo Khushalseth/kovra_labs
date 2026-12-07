@@ -125,4 +125,4 @@ kovra-install init v1.4.3
 kovra-validator --ledger /mnt/ledger exit --max-delinquent-stake 5   # waits for a safe moment
 ```
 
-systemd restarts it on the new version. Subscribe to release announcements by watching the [GitHub repository](https://github.com/Khushalseth / kovra_labs) releases.
+systemd restarts it on the new version. Subscribe to release announcements by watching the [GitHub repository](https://github.com/Khushalseth/kovra_labs) releases.
