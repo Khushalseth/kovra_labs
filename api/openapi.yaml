@@ -7,7 +7,7 @@ info:
     The Kovra Pay API is a REST API with JSON bodies. Amounts are decimal strings.
     Test keys (`sk_test_`) operate on devnet; live keys (`sk_live_`) on mainnet.
 
-    Guides: https://kovra.vercel.app/docs/payments/overview
+    Guides: https://kovralabs.vercel.app/docs/payments/overview
   contact:
     name: Kovra Pay support
     email: support@pay.kovra.network

@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://kovra.vercel.app">Website</a> ·
-  <a href="https://kovra.vercel.app/docs/">Docs</a> ·
+  <a href="https://kovralabs.vercel.app">Website</a> ·
+  <a href="https://kovralabs.vercel.app/docs/">Docs</a> ·
   <a href="docs/getting-started/quickstart.md">Quickstart</a> ·
   <a href="api/openapi.yaml">API spec</a> ·
   <a href="docs/resources/changelog.md">Changelog</a>

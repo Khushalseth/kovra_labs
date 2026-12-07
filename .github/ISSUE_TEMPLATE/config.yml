@@ -4,5 +4,5 @@ contact_links:
     url: https://github.com/Khushalseth / kovra_labs/security/advisories/new
     about: Please report security issues privately.
   - name: Read the docs
-    url: https://kovra.vercel.app/docs/
+    url: https://kovralabs.vercel.app/docs/
     about: Guides, API reference and FAQ.
